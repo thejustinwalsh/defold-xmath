@@ -13,16 +13,16 @@ static int xMath_add(lua_State* L)
     DM_LUA_STACK_CHECK(L, 0);
     if (dmScript::IsVector3(L, 1))
     {
-        Vectormath::Aos::Vector3* out = dmScript::CheckVector3(L, 1);
-        Vectormath::Aos::Vector3* lhs = dmScript::CheckVector3(L, 2);
-        Vectormath::Aos::Vector3* rhs = dmScript::CheckVector3(L, 3);
+        dmVMath::Vector3* out = dmScript::CheckVector3(L, 1);
+        dmVMath::Vector3* lhs = dmScript::CheckVector3(L, 2);
+        dmVMath::Vector3* rhs = dmScript::CheckVector3(L, 3);
         *out = *lhs + *rhs;
     }
     else if (dmScript::IsVector4(L, 1))
     {
-        Vectormath::Aos::Vector4* out = dmScript::CheckVector4(L, 1);
-        Vectormath::Aos::Vector4* lhs = dmScript::CheckVector4(L, 2);
-        Vectormath::Aos::Vector4* rhs = dmScript::CheckVector4(L, 3);
+        dmVMath::Vector4* out = dmScript::CheckVector4(L, 1);
+        dmVMath::Vector4* lhs = dmScript::CheckVector4(L, 2);
+        dmVMath::Vector4* rhs = dmScript::CheckVector4(L, 3);
         *out = *lhs + *rhs;
     }
 
@@ -34,16 +34,16 @@ static int xMath_sub(lua_State* L)
     DM_LUA_STACK_CHECK(L, 0);
     if (dmScript::IsVector3(L, 1))
     {
-        Vectormath::Aos::Vector3* out = dmScript::CheckVector3(L, 1);
-        Vectormath::Aos::Vector3* lhs = dmScript::CheckVector3(L, 2);
-        Vectormath::Aos::Vector3* rhs = dmScript::CheckVector3(L, 3);
+        dmVMath::Vector3* out = dmScript::CheckVector3(L, 1);
+        dmVMath::Vector3* lhs = dmScript::CheckVector3(L, 2);
+        dmVMath::Vector3* rhs = dmScript::CheckVector3(L, 3);
         *out = *lhs - *rhs;
     }
     else if (dmScript::IsVector4(L, 1))
     {
-        Vectormath::Aos::Vector4* out = dmScript::CheckVector4(L, 1);
-        Vectormath::Aos::Vector4* lhs = dmScript::CheckVector4(L, 2);
-        Vectormath::Aos::Vector4* rhs = dmScript::CheckVector4(L, 3);
+        dmVMath::Vector4* out = dmScript::CheckVector4(L, 1);
+        dmVMath::Vector4* lhs = dmScript::CheckVector4(L, 2);
+        dmVMath::Vector4* rhs = dmScript::CheckVector4(L, 3);
         *out = *lhs - *rhs;
     }
 
@@ -55,15 +55,15 @@ static int xMath_mul(lua_State* L)
     DM_LUA_STACK_CHECK(L, 0);
     if (dmScript::IsVector3(L, 1))
     {
-        Vectormath::Aos::Vector3* out = dmScript::CheckVector3(L, 1);
-        Vectormath::Aos::Vector3* lhs = dmScript::CheckVector3(L, 2);
+        dmVMath::Vector3* out = dmScript::CheckVector3(L, 1);
+        dmVMath::Vector3* lhs = dmScript::CheckVector3(L, 2);
         float                     rhs = (float)luaL_checknumber(L, 3);
         *out = *lhs * rhs;
     }
     else if (dmScript::IsVector4(L, 1))
     {
-        Vectormath::Aos::Vector4* out = dmScript::CheckVector4(L, 1);
-        Vectormath::Aos::Vector4* lhs = dmScript::CheckVector4(L, 2);
+        dmVMath::Vector4* out = dmScript::CheckVector4(L, 1);
+        dmVMath::Vector4* lhs = dmScript::CheckVector4(L, 2);
         float                     rhs = (float)luaL_checknumber(L, 3);
         *out = *lhs * rhs;
     }
@@ -76,15 +76,15 @@ static int xMath_div(lua_State* L)
     DM_LUA_STACK_CHECK(L, 0);
     if (dmScript::IsVector3(L, 1))
     {
-        Vectormath::Aos::Vector3* out = dmScript::CheckVector3(L, 1);
-        Vectormath::Aos::Vector3* lhs = dmScript::CheckVector3(L, 2);
+        dmVMath::Vector3* out = dmScript::CheckVector3(L, 1);
+        dmVMath::Vector3* lhs = dmScript::CheckVector3(L, 2);
         float                     rhs = (float)luaL_checknumber(L, 3);
         *out = *lhs / rhs;
     }
     else if (dmScript::IsVector4(L, 1))
     {
-        Vectormath::Aos::Vector4* out = dmScript::CheckVector4(L, 1);
-        Vectormath::Aos::Vector4* lhs = dmScript::CheckVector4(L, 2);
+        dmVMath::Vector4* out = dmScript::CheckVector4(L, 1);
+        dmVMath::Vector4* lhs = dmScript::CheckVector4(L, 2);
         float                     rhs = (float)luaL_checknumber(L, 3);
         *out = *lhs / rhs;
     }
@@ -100,10 +100,10 @@ static int xMath_cross(lua_State* L)
     DM_LUA_STACK_CHECK(L, 0);
     if (dmScript::IsVector3(L, 1))
     {
-        Vectormath::Aos::Vector3* out = dmScript::CheckVector3(L, 1);
-        Vectormath::Aos::Vector3* lhs = dmScript::CheckVector3(L, 2);
-        Vectormath::Aos::Vector3* rhs = dmScript::CheckVector3(L, 3);
-        *out = Vectormath::Aos::cross(*lhs, *rhs);
+        dmVMath::Vector3* out = dmScript::CheckVector3(L, 1);
+        dmVMath::Vector3* lhs = dmScript::CheckVector3(L, 2);
+        dmVMath::Vector3* rhs = dmScript::CheckVector3(L, 3);
+        *out = dmVMath::Cross(*lhs, *rhs);
     }
 
     return 0;
@@ -114,17 +114,17 @@ static int xMath_mul_per_elem(lua_State* L)
     DM_LUA_STACK_CHECK(L, 0);
     if (dmScript::IsVector3(L, 1))
     {
-        Vectormath::Aos::Vector3* out = dmScript::CheckVector3(L, 1);
-        Vectormath::Aos::Vector3* lhs = dmScript::CheckVector3(L, 2);
-        Vectormath::Aos::Vector3* rhs = dmScript::CheckVector3(L, 3);
-        *out = Vectormath::Aos::mulPerElem(*lhs, *rhs);
+        dmVMath::Vector3* out = dmScript::CheckVector3(L, 1);
+        dmVMath::Vector3* lhs = dmScript::CheckVector3(L, 2);
+        dmVMath::Vector3* rhs = dmScript::CheckVector3(L, 3);
+        *out = dmVMath::MulPerElem(*lhs, *rhs);
     }
     else if (dmScript::IsVector4(L, 1))
     {
-        Vectormath::Aos::Vector4* out = dmScript::CheckVector4(L, 1);
-        Vectormath::Aos::Vector4* lhs = dmScript::CheckVector4(L, 2);
-        Vectormath::Aos::Vector4* rhs = dmScript::CheckVector4(L, 3);
-        *out = Vectormath::Aos::mulPerElem(*lhs, *rhs);
+        dmVMath::Vector4* out = dmScript::CheckVector4(L, 1);
+        dmVMath::Vector4* lhs = dmScript::CheckVector4(L, 2);
+        dmVMath::Vector4* rhs = dmScript::CheckVector4(L, 3);
+        *out = dmVMath::MulPerElem(*lhs, *rhs);
     }
 
     return 0;
@@ -135,15 +135,15 @@ static int xMath_normalize(lua_State* L)
     DM_LUA_STACK_CHECK(L, 0);
     if (dmScript::IsVector3(L, 1))
     {
-        Vectormath::Aos::Vector3* out = dmScript::CheckVector3(L, 1);
-        Vectormath::Aos::Vector3* a = dmScript::CheckVector3(L, 2);
-        *out = Vectormath::Aos::normalize(*a);
+        dmVMath::Vector3* out = dmScript::CheckVector3(L, 1);
+        dmVMath::Vector3* a = dmScript::CheckVector3(L, 2);
+        *out = dmVMath::Normalize(*a);
     }
     else if (dmScript::IsVector4(L, 1))
     {
-        Vectormath::Aos::Vector4* out = dmScript::CheckVector4(L, 1);
-        Vectormath::Aos::Vector4* a = dmScript::CheckVector4(L, 2);
-        *out = Vectormath::Aos::normalize(*a);
+        dmVMath::Vector4* out = dmScript::CheckVector4(L, 1);
+        dmVMath::Vector4* a = dmScript::CheckVector4(L, 2);
+        *out = dmVMath::Normalize(*a);
     }
 
     return 0;
@@ -154,10 +154,10 @@ static int xMath_rotate(lua_State* L)
     DM_LUA_STACK_CHECK(L, 0);
     if (dmScript::IsVector3(L, 1))
     {
-        Vectormath::Aos::Vector3* out = dmScript::CheckVector3(L, 1);
-        Vectormath::Aos::Quat*    lhs = dmScript::CheckQuat(L, 2);
-        Vectormath::Aos::Vector3* rhs = dmScript::CheckVector3(L, 3);
-        *out = Vectormath::Aos::rotate(*lhs, *rhs);
+        dmVMath::Vector3* out = dmScript::CheckVector3(L, 1);
+        dmVMath::Quat*    lhs = dmScript::CheckQuat(L, 2);
+        dmVMath::Vector3* rhs = dmScript::CheckVector3(L, 3);
+        *out = dmVMath::Rotate(*lhs, *rhs);
     }
 
     return 0;
@@ -168,13 +168,13 @@ static int xMath_vector(lua_State* L)
     DM_LUA_STACK_CHECK(L, 0);
     if (dmScript::IsVector3(L, 1))
     {
-        Vectormath::Aos::Vector3* out = dmScript::CheckVector3(L, 1);
-        *out = Vectormath::Aos::Vector3(0, 0, 0);
+        dmVMath::Vector3* out = dmScript::CheckVector3(L, 1);
+        *out = dmVMath::Vector3(0, 0, 0);
     }
     else if (dmScript::IsVector4(L, 1))
     {
-        Vectormath::Aos::Vector4* out = dmScript::CheckVector4(L, 1);
-        *out = Vectormath::Aos::Vector4(0, 0, 0, 1);
+        dmVMath::Vector4* out = dmScript::CheckVector4(L, 1);
+        *out = dmVMath::Vector4(0, 0, 0, 1);
     }
 
     return 0;
@@ -188,9 +188,9 @@ static int xMath_conj(lua_State* L)
     DM_LUA_STACK_CHECK(L, 0);
     if (dmScript::IsQuat(L, 1))
     {
-        Vectormath::Aos::Quat* out = dmScript::CheckQuat(L, 1);
-        Vectormath::Aos::Quat* a = dmScript::CheckQuat(L, 2);
-        *out = Vectormath::Aos::conj(*a);
+        dmVMath::Quat* out = dmScript::CheckQuat(L, 1);
+        dmVMath::Quat* a = dmScript::CheckQuat(L, 2);
+        *out = dmVMath::Conjugate(*a);
     }
 
     return 0;
@@ -201,10 +201,10 @@ static int xMath_quat_axis_angle(lua_State* L)
     DM_LUA_STACK_CHECK(L, 0);
     if (dmScript::IsQuat(L, 1))
     {
-        Vectormath::Aos::Quat*    out = dmScript::CheckQuat(L, 1);
-        Vectormath::Aos::Vector3* axis = dmScript::CheckVector3(L, 2);
+        dmVMath::Quat*    out = dmScript::CheckQuat(L, 1);
+        dmVMath::Vector3* axis = dmScript::CheckVector3(L, 2);
         float                     angle = (float)luaL_checknumber(L, 3);
-        *out = Vectormath::Aos::Quat::rotation(angle, *axis);
+        *out = dmVMath::Quat::rotation(angle, *axis);
     }
 
     return 0;
@@ -215,15 +215,15 @@ static int xMath_quat_basis(lua_State* L)
     DM_LUA_STACK_CHECK(L, 0);
     if (dmScript::IsQuat(L, 1))
     {
-        Vectormath::Aos::Quat*    out = dmScript::CheckQuat(L, 1);
-        Vectormath::Aos::Vector3* x = dmScript::CheckVector3(L, 2);
-        Vectormath::Aos::Vector3* y = dmScript::CheckVector3(L, 3);
-        Vectormath::Aos::Vector3* z = dmScript::CheckVector3(L, 4);
-        Vectormath::Aos::Matrix3  m;
+        dmVMath::Quat*    out = dmScript::CheckQuat(L, 1);
+        dmVMath::Vector3* x = dmScript::CheckVector3(L, 2);
+        dmVMath::Vector3* y = dmScript::CheckVector3(L, 3);
+        dmVMath::Vector3* z = dmScript::CheckVector3(L, 4);
+        dmVMath::Matrix3  m;
         m.setCol0(*x);
         m.setCol1(*y);
         m.setCol2(*z);
-        *out = Vectormath::Aos::Quat(m);
+        *out = dmVMath::Quat(m);
     }
 
     return 0;
@@ -234,10 +234,10 @@ static int xMath_quat_from_to(lua_State* L)
     DM_LUA_STACK_CHECK(L, 0);
     if (dmScript::IsQuat(L, 1))
     {
-        Vectormath::Aos::Quat*    out = dmScript::CheckQuat(L, 1);
-        Vectormath::Aos::Vector3* from = dmScript::CheckVector3(L, 2);
-        Vectormath::Aos::Vector3* to = dmScript::CheckVector3(L, 3);
-        *out = Vectormath::Aos::Quat::rotation(*from, *to);
+        dmVMath::Quat*    out = dmScript::CheckQuat(L, 1);
+        dmVMath::Vector3* from = dmScript::CheckVector3(L, 2);
+        dmVMath::Vector3* to = dmScript::CheckVector3(L, 3);
+        *out = dmVMath::Quat::rotation(*from, *to);
     }
 
     return 0;
@@ -248,9 +248,9 @@ static int xMath_quat_rotation_x(lua_State* L)
     DM_LUA_STACK_CHECK(L, 0);
     if (dmScript::IsQuat(L, 1))
     {
-        Vectormath::Aos::Quat* out = dmScript::CheckQuat(L, 1);
+        dmVMath::Quat* out = dmScript::CheckQuat(L, 1);
         float                  angle = (float)luaL_checknumber(L, 2);
-        *out = Vectormath::Aos::Quat::rotationX(angle);
+        *out = dmVMath::Quat::rotationX(angle);
     }
 
     return 0;
@@ -261,9 +261,9 @@ static int xMath_quat_rotation_y(lua_State* L)
     DM_LUA_STACK_CHECK(L, 0);
     if (dmScript::IsQuat(L, 1))
     {
-        Vectormath::Aos::Quat* out = dmScript::CheckQuat(L, 1);
+        dmVMath::Quat* out = dmScript::CheckQuat(L, 1);
         float                  angle = (float)luaL_checknumber(L, 2);
-        *out = Vectormath::Aos::Quat::rotationY(angle);
+        *out = dmVMath::Quat::rotationY(angle);
     }
 
     return 0;
@@ -274,9 +274,9 @@ static int xMath_quat_rotation_z(lua_State* L)
     DM_LUA_STACK_CHECK(L, 0);
     if (dmScript::IsQuat(L, 1))
     {
-        Vectormath::Aos::Quat* out = dmScript::CheckQuat(L, 1);
+        dmVMath::Quat* out = dmScript::CheckQuat(L, 1);
         float                  angle = (float)luaL_checknumber(L, 2);
-        *out = Vectormath::Aos::Quat::rotationZ(angle);
+        *out = dmVMath::Quat::rotationZ(angle);
     }
 
     return 0;
@@ -287,8 +287,8 @@ static int xMath_quat(lua_State* L)
     DM_LUA_STACK_CHECK(L, 0);
     if (dmScript::IsQuat(L, 1))
     {
-        Vectormath::Aos::Quat* out = dmScript::CheckQuat(L, 1);
-        *out = Vectormath::Aos::Quat::identity();
+        dmVMath::Quat* out = dmScript::CheckQuat(L, 1);
+        *out = dmVMath::Quat::identity();
     }
 
     return 0;
@@ -299,8 +299,8 @@ static int xMath_euler_to_quat(lua_State* L)
     DM_LUA_STACK_CHECK(L, 0);
     if (dmScript::IsQuat(L, 1))
     {
-        Vectormath::Aos::Quat*   out = dmScript::CheckQuat(L, 1);
-        Vectormath::Aos::Vector3 euler;
+        dmVMath::Quat*   out = dmScript::CheckQuat(L, 1);
+        dmVMath::Vector3 euler;
         if (dmScript::IsVector3(L, 2))
         {
             euler = *dmScript::CheckVector3(L, 2);
@@ -310,7 +310,7 @@ static int xMath_euler_to_quat(lua_State* L)
             float x = (float)luaL_checknumber(L, 2);
             float y = (float)luaL_checknumber(L, 3);
             float z = (float)luaL_checknumber(L, 4);
-            euler = Vectormath::Aos::Vector3(x, y, z);
+            euler = dmVMath::Vector3(x, y, z);
         }
         *out = dmVMath::EulerToQuat(euler);
     }
@@ -335,29 +335,29 @@ static int xMath_lerp(lua_State* L)
     else if (dmScript::IsVector3(L, 1))
     {
         DM_LUA_STACK_CHECK(L, 0);
-        Vectormath::Aos::Vector3* out = dmScript::CheckVector3(L, 1);
+        dmVMath::Vector3* out = dmScript::CheckVector3(L, 1);
         float                     t = (float)luaL_checknumber(L, 2);
-        Vectormath::Aos::Vector3* lhs = dmScript::CheckVector3(L, 3);
-        Vectormath::Aos::Vector3* rhs = dmScript::CheckVector3(L, 4);
-        *out = Vectormath::Aos::lerp(t, *lhs, *rhs);
+        dmVMath::Vector3* lhs = dmScript::CheckVector3(L, 3);
+        dmVMath::Vector3* rhs = dmScript::CheckVector3(L, 4);
+        *out = dmVMath::Lerp(t, *lhs, *rhs);
     }
     else if (dmScript::IsVector4(L, 1))
     {
         DM_LUA_STACK_CHECK(L, 0);
-        Vectormath::Aos::Vector4* out = dmScript::CheckVector4(L, 1);
+        dmVMath::Vector4* out = dmScript::CheckVector4(L, 1);
         float                     t = (float)luaL_checknumber(L, 2);
-        Vectormath::Aos::Vector4* lhs = dmScript::CheckVector4(L, 3);
-        Vectormath::Aos::Vector4* rhs = dmScript::CheckVector4(L, 4);
-        *out = Vectormath::Aos::lerp(t, *lhs, *rhs);
+        dmVMath::Vector4* lhs = dmScript::CheckVector4(L, 3);
+        dmVMath::Vector4* rhs = dmScript::CheckVector4(L, 4);
+        *out = dmVMath::Lerp(t, *lhs, *rhs);
     }
     else if (dmScript::IsQuat(L, 1))
     {
         DM_LUA_STACK_CHECK(L, 0);
-        Vectormath::Aos::Quat* out = dmScript::CheckQuat(L, 1);
+        dmVMath::Quat* out = dmScript::CheckQuat(L, 1);
         float                  t = (float)luaL_checknumber(L, 2);
-        Vectormath::Aos::Quat* lhs = dmScript::CheckQuat(L, 3);
-        Vectormath::Aos::Quat* rhs = dmScript::CheckQuat(L, 4);
-        *out = Vectormath::Aos::lerp(t, *lhs, *rhs);
+        dmVMath::Quat* lhs = dmScript::CheckQuat(L, 3);
+        dmVMath::Quat* rhs = dmScript::CheckQuat(L, 4);
+        *out = dmVMath::Lerp(t, *lhs, *rhs);
     }
 
     return 0;
@@ -368,27 +368,27 @@ static int xMath_slerp(lua_State* L)
     DM_LUA_STACK_CHECK(L, 0);
     if (dmScript::IsVector3(L, 1))
     {
-        Vectormath::Aos::Vector3* out = dmScript::CheckVector3(L, 1);
+        dmVMath::Vector3* out = dmScript::CheckVector3(L, 1);
         float                     t = (float)luaL_checknumber(L, 2);
-        Vectormath::Aos::Vector3* lhs = dmScript::CheckVector3(L, 3);
-        Vectormath::Aos::Vector3* rhs = dmScript::CheckVector3(L, 4);
-        *out = Vectormath::Aos::slerp(t, *lhs, *rhs);
+        dmVMath::Vector3* lhs = dmScript::CheckVector3(L, 3);
+        dmVMath::Vector3* rhs = dmScript::CheckVector3(L, 4);
+        *out = dmVMath::Slerp(t, *lhs, *rhs);
     }
     else if (dmScript::IsVector4(L, 1))
     {
-        Vectormath::Aos::Vector4* out = dmScript::CheckVector4(L, 1);
+        dmVMath::Vector4* out = dmScript::CheckVector4(L, 1);
         float                     t = (float)luaL_checknumber(L, 2);
-        Vectormath::Aos::Vector4* lhs = dmScript::CheckVector4(L, 3);
-        Vectormath::Aos::Vector4* rhs = dmScript::CheckVector4(L, 4);
-        *out = Vectormath::Aos::slerp(t, *lhs, *rhs);
+        dmVMath::Vector4* lhs = dmScript::CheckVector4(L, 3);
+        dmVMath::Vector4* rhs = dmScript::CheckVector4(L, 4);
+        *out = dmVMath::Slerp(t, *lhs, *rhs);
     }
     else if (dmScript::IsQuat(L, 1))
     {
-        Vectormath::Aos::Quat* out = dmScript::CheckQuat(L, 1);
+        dmVMath::Quat* out = dmScript::CheckQuat(L, 1);
         float                  t = (float)luaL_checknumber(L, 2);
-        Vectormath::Aos::Quat* lhs = dmScript::CheckQuat(L, 3);
-        Vectormath::Aos::Quat* rhs = dmScript::CheckQuat(L, 4);
-        *out = Vectormath::Aos::slerp(t, *lhs, *rhs);
+        dmVMath::Quat* lhs = dmScript::CheckQuat(L, 3);
+        dmVMath::Quat* rhs = dmScript::CheckQuat(L, 4);
+        *out = dmVMath::Slerp(t, *lhs, *rhs);
     }
 
     return 0;
@@ -402,14 +402,14 @@ static int xMath_matrix(lua_State* L)
     DM_LUA_STACK_CHECK(L, 0);
     if (lua_gettop(L) == 1 && dmScript::IsMatrix4(L, 1))
     {
-        Vectormath::Aos::Matrix4* out = dmScript::CheckMatrix4(L, 1);
-        *out = Vectormath::Aos::Matrix4::identity();
+        dmVMath::Matrix4* out = dmScript::CheckMatrix4(L, 1);
+        *out = dmVMath::Matrix4::identity();
     }
     else if (lua_gettop(L) == 2 && dmScript::IsMatrix4(L, 1) &&
              dmScript::IsMatrix4(L, 2))
     {
-        Vectormath::Aos::Matrix4* out = dmScript::CheckMatrix4(L, 1);
-        Vectormath::Aos::Matrix4* in = dmScript::CheckMatrix4(L, 2);
+        dmVMath::Matrix4* out = dmScript::CheckMatrix4(L, 1);
+        dmVMath::Matrix4* in = dmScript::CheckMatrix4(L, 2);
         *out = *in;
     }
 
@@ -421,10 +421,10 @@ static int xMath_matrix_axis_angle(lua_State* L)
     DM_LUA_STACK_CHECK(L, 0);
     if (dmScript::IsMatrix4(L, 1))
     {
-        Vectormath::Aos::Matrix4* out = dmScript::CheckMatrix4(L, 1);
-        Vectormath::Aos::Vector3* axis = dmScript::CheckVector3(L, 2);
+        dmVMath::Matrix4* out = dmScript::CheckMatrix4(L, 1);
+        dmVMath::Vector3* axis = dmScript::CheckVector3(L, 2);
         float                     angle = (float)luaL_checknumber(L, 3);
-        *out = Vectormath::Aos::Matrix4::rotation(angle, *axis);
+        *out = dmVMath::Matrix4::rotation(angle, *axis);
     }
 
     return 0;
@@ -435,9 +435,9 @@ static int xMath_matrix_from_quat(lua_State* L)
     DM_LUA_STACK_CHECK(L, 0);
     if (dmScript::IsMatrix4(L, 1))
     {
-        Vectormath::Aos::Matrix4* out = dmScript::CheckMatrix4(L, 1);
-        Vectormath::Aos::Quat*    quat = dmScript::CheckQuat(L, 2);
-        *out = Vectormath::Aos::Matrix4::rotation(*quat);
+        dmVMath::Matrix4* out = dmScript::CheckMatrix4(L, 1);
+        dmVMath::Quat*    quat = dmScript::CheckQuat(L, 2);
+        *out = dmVMath::Matrix4::rotation(*quat);
     }
 
     return 0;
@@ -448,7 +448,7 @@ static int xMath_matrix_frustum(lua_State* L)
     DM_LUA_STACK_CHECK(L, 0);
     if (dmScript::IsMatrix4(L, 1))
     {
-        Vectormath::Aos::Matrix4* out = dmScript::CheckMatrix4(L, 1);
+        dmVMath::Matrix4* out = dmScript::CheckMatrix4(L, 1);
         float                     left = (float)luaL_checknumber(L, 2);
         float                     right = (float)luaL_checknumber(L, 3);
         float                     bottom = (float)luaL_checknumber(L, 4);
@@ -461,7 +461,7 @@ static int xMath_matrix_frustum(lua_State* L)
         }
 
         float far_z = (float)luaL_checknumber(L, 7);
-        *out = Vectormath::Aos::Matrix4::frustum(left, right, bottom, top, near_z, far_z);
+        *out = dmVMath::Matrix4::frustum(left, right, bottom, top, near_z, far_z);
     }
 
     return 0;
@@ -472,9 +472,9 @@ static int xMath_matrix_inv(lua_State* L)
     DM_LUA_STACK_CHECK(L, 0);
     if (dmScript::IsMatrix4(L, 1))
     {
-        Vectormath::Aos::Matrix4* out = dmScript::CheckMatrix4(L, 1);
-        Vectormath::Aos::Matrix4* in = dmScript::CheckMatrix4(L, 2);
-        *out = Vectormath::Aos::inverse(*in);
+        dmVMath::Matrix4* out = dmScript::CheckMatrix4(L, 1);
+        dmVMath::Matrix4* in = dmScript::CheckMatrix4(L, 2);
+        *out = dmVMath::Inverse(*in);
     }
     return 0;
 }
@@ -484,11 +484,11 @@ static int xMath_matrix_look_at(lua_State* L)
     DM_LUA_STACK_CHECK(L, 0);
     if (dmScript::IsMatrix4(L, 1))
     {
-        Vectormath::Aos::Matrix4* out = dmScript::CheckMatrix4(L, 1);
-        Vectormath::Aos::Point3   eye = Vectormath::Aos::Point3(*dmScript::CheckVector3(L, 2));
-        Vectormath::Aos::Point3   target = Vectormath::Aos::Point3(*dmScript::CheckVector3(L, 3));
-        Vectormath::Aos::Vector3  up = *dmScript::CheckVector3(L, 4);
-        *out = Vectormath::Aos::Matrix4::lookAt(eye, target, up);
+        dmVMath::Matrix4* out = dmScript::CheckMatrix4(L, 1);
+        dmVMath::Point3   eye = dmVMath::Point3(*dmScript::CheckVector3(L, 2));
+        dmVMath::Point3   target = dmVMath::Point3(*dmScript::CheckVector3(L, 3));
+        dmVMath::Vector3  up = *dmScript::CheckVector3(L, 4);
+        *out = dmVMath::Matrix4::lookAt(eye, target, up);
     }
 
     return 0;
@@ -499,14 +499,14 @@ static int xMath_matrix_orthographic(lua_State* L)
     DM_LUA_STACK_CHECK(L, 0);
     if (dmScript::IsMatrix4(L, 1))
     {
-        Vectormath::Aos::Matrix4* out = dmScript::CheckMatrix4(L, 1);
+        dmVMath::Matrix4* out = dmScript::CheckMatrix4(L, 1);
         float                     left = (float)luaL_checknumber(L, 2);
         float                     right = (float)luaL_checknumber(L, 3);
         float                     bottom = (float)luaL_checknumber(L, 4);
         float                     top = (float)luaL_checknumber(L, 5);
         float                     near_z = (float)luaL_checknumber(L, 6);
         float                     far_z = (float)luaL_checknumber(L, 7);
-        *out = Vectormath::Aos::Matrix4::orthographic(left, right, bottom, top, near_z, far_z);
+        *out = dmVMath::Matrix4::orthographic(left, right, bottom, top, near_z, far_z);
     }
 
     return 0;
@@ -517,9 +517,9 @@ static int xMath_matrix_ortho_inv(lua_State* L)
     DM_LUA_STACK_CHECK(L, 0);
     if (dmScript::IsMatrix4(L, 1))
     {
-        Vectormath::Aos::Matrix4* out = dmScript::CheckMatrix4(L, 1);
-        Vectormath::Aos::Matrix4* in = dmScript::CheckMatrix4(L, 2);
-        *out = Vectormath::Aos::orthoInverse(*in);
+        dmVMath::Matrix4* out = dmScript::CheckMatrix4(L, 1);
+        dmVMath::Matrix4* in = dmScript::CheckMatrix4(L, 2);
+        *out = dmVMath::OrthoInverse(*in);
     }
 
     return 0;
@@ -530,14 +530,14 @@ static int xMath_matrix_perspective(lua_State* L)
     DM_LUA_STACK_CHECK(L, 0);
     if (dmScript::IsMatrix4(L, 1))
     {
-        Vectormath::Aos::Matrix4* out = dmScript::CheckMatrix4(L, 1);
+        dmVMath::Matrix4* out = dmScript::CheckMatrix4(L, 1);
         float                     fov = (float)luaL_checknumber(L, 2);
         float                     aspect = (float)luaL_checknumber(L, 3);
         float                     near_z = (float)luaL_checknumber(L, 4);
         float                     far_z = (float)luaL_checknumber(L, 5);
         if (near_z == 0.0f)
             near_z = 0.00001f;
-        *out = Vectormath::Aos::Matrix4::perspective(fov, aspect, near_z, far_z);
+        *out = dmVMath::Matrix4::perspective(fov, aspect, near_z, far_z);
     }
 
     return 0;
@@ -548,9 +548,9 @@ static int xMath_matrix_rotation_x(lua_State* L)
     DM_LUA_STACK_CHECK(L, 0);
     if (dmScript::IsMatrix4(L, 1))
     {
-        Vectormath::Aos::Matrix4* out = dmScript::CheckMatrix4(L, 1);
+        dmVMath::Matrix4* out = dmScript::CheckMatrix4(L, 1);
         float                     angle = (float)luaL_checknumber(L, 2);
-        *out = Vectormath::Aos::Matrix4::rotationX(angle);
+        *out = dmVMath::Matrix4::rotationX(angle);
     }
 
     return 0;
@@ -561,9 +561,9 @@ static int xMath_matrix_rotation_y(lua_State* L)
     DM_LUA_STACK_CHECK(L, 0);
     if (dmScript::IsMatrix4(L, 1))
     {
-        Vectormath::Aos::Matrix4* out = dmScript::CheckMatrix4(L, 1);
+        dmVMath::Matrix4* out = dmScript::CheckMatrix4(L, 1);
         float                     angle = (float)luaL_checknumber(L, 2);
-        *out = Vectormath::Aos::Matrix4::rotationY(angle);
+        *out = dmVMath::Matrix4::rotationY(angle);
     }
 
     return 0;
@@ -574,9 +574,9 @@ static int xMath_matrix_rotation_z(lua_State* L)
     DM_LUA_STACK_CHECK(L, 0);
     if (dmScript::IsMatrix4(L, 1))
     {
-        Vectormath::Aos::Matrix4* out = dmScript::CheckMatrix4(L, 1);
+        dmVMath::Matrix4* out = dmScript::CheckMatrix4(L, 1);
         float                     angle = (float)luaL_checknumber(L, 2);
-        *out = Vectormath::Aos::Matrix4::rotationZ(angle);
+        *out = dmVMath::Matrix4::rotationZ(angle);
     }
 
     return 0;
@@ -587,16 +587,16 @@ static int xMath_matrix_translation(lua_State* L)
     DM_LUA_STACK_CHECK(L, 0);
     if (dmScript::IsMatrix4(L, 1))
     {
-        Vectormath::Aos::Matrix4* out = dmScript::CheckMatrix4(L, 1);
+        dmVMath::Matrix4* out = dmScript::CheckMatrix4(L, 1);
         if (dmScript::IsVector3(L, 2))
         {
-            Vectormath::Aos::Vector3* v = dmScript::CheckVector3(L, 2);
-            *out = Vectormath::Aos::Matrix4::translation(*v);
+            dmVMath::Vector3* v = dmScript::CheckVector3(L, 2);
+            *out = dmVMath::Matrix4::translation(*v);
         }
         else if (dmScript::IsVector4(L, 2))
         {
-            Vectormath::Aos::Vector4* v = dmScript::CheckVector4(L, 2);
-            *out = Vectormath::Aos::Matrix4::translation(v->getXYZ());
+            dmVMath::Vector4* v = dmScript::CheckVector4(L, 2);
+            *out = dmVMath::Matrix4::translation(v->getXYZ());
         }
     }
     return 0;
@@ -607,10 +607,10 @@ static int xMath_quat_matrix4(lua_State* L)
     DM_LUA_STACK_CHECK(L, 0);
     if (dmScript::IsQuat(L, 1))
     {
-        Vectormath::Aos::Quat*    out = dmScript::CheckQuat(L, 1);
-        Vectormath::Aos::Matrix4* m = dmScript::CheckMatrix4(L, 2);
-        Vectormath::Aos::Matrix3  m3(m->getCol0().getXYZ(), m->getCol1().getXYZ(), m->getCol2().getXYZ());
-        *out = Vectormath::Aos::Quat(m3);
+        dmVMath::Quat*    out = dmScript::CheckQuat(L, 1);
+        dmVMath::Matrix4* m = dmScript::CheckMatrix4(L, 2);
+        dmVMath::Matrix3  m3(m->getCol0().getXYZ(), m->getCol1().getXYZ(), m->getCol2().getXYZ());
+        *out = dmVMath::Quat(m3);
     }
 
     return 0;
@@ -621,8 +621,8 @@ static int xMath_matrix4_compose(lua_State* L)
     DM_LUA_STACK_CHECK(L, 0);
     if (dmScript::IsMatrix4(L, 1))
     {
-        Vectormath::Aos::Matrix4* out = dmScript::CheckMatrix4(L, 1);
-        Vectormath::Aos::Vector3  translation(0, 0, 0);
+        dmVMath::Matrix4* out = dmScript::CheckMatrix4(L, 1);
+        dmVMath::Vector3  translation(0, 0, 0);
 
         if (dmScript::IsVector3(L, 2))
         {
@@ -633,13 +633,13 @@ static int xMath_matrix4_compose(lua_State* L)
             translation = dmScript::CheckVector4(L, 2)->getXYZ();
         }
 
-        Vectormath::Aos::Quat*    rotation = dmScript::CheckQuat(L, 3);
-        Vectormath::Aos::Vector3* scale = dmScript::CheckVector3(L, 4);
-        Vectormath::Aos::Matrix3  rotationMatrix = Vectormath::Aos::Matrix3(*rotation);
-        Vectormath::Aos::Matrix3  scaleMatrix = Vectormath::Aos::Matrix3::scale(*scale);
-        Vectormath::Aos::Matrix3  rs = rotationMatrix * scaleMatrix;
+        dmVMath::Quat*    rotation = dmScript::CheckQuat(L, 3);
+        dmVMath::Vector3* scale = dmScript::CheckVector3(L, 4);
+        dmVMath::Matrix3  rotationMatrix = dmVMath::Matrix3(*rotation);
+        dmVMath::Matrix3  scaleMatrix = dmVMath::Matrix3::scale(*scale);
+        dmVMath::Matrix3  rs = rotationMatrix * scaleMatrix;
 
-        *out = Vectormath::Aos::Matrix4(rs, translation);
+        *out = dmVMath::Matrix4(rs, translation);
     }
 
     return 0;
@@ -650,21 +650,21 @@ static int xMath_matrix4_scale(lua_State* L)
     DM_LUA_STACK_CHECK(L, 0);
     if (dmScript::IsMatrix4(L, 1))
     {
-        Vectormath::Aos::Matrix4* out = dmScript::CheckMatrix4(L, 1);
+        dmVMath::Matrix4* out = dmScript::CheckMatrix4(L, 1);
         int                       nargs = lua_gettop(L);
 
         if (nargs == 2)
         {
             if (dmScript::IsVector3(L, 2))
             {
-                Vectormath::Aos::Vector3* scale = dmScript::CheckVector3(L, 2);
-                *out = Vectormath::Aos::Matrix4::scale(*scale);
+                dmVMath::Vector3* scale = dmScript::CheckVector3(L, 2);
+                *out = dmVMath::Matrix4::scale(*scale);
             }
             else if (lua_isnumber(L, 2))
             {
                 float s = (float)luaL_checknumber(L, 2);
                 *out =
-                Vectormath::Aos::Matrix4::scale(Vectormath::Aos::Vector3(s, s, s));
+                dmVMath::Matrix4::scale(dmVMath::Vector3(s, s, s));
             }
         }
         else if (nargs == 4)
@@ -672,7 +672,7 @@ static int xMath_matrix4_scale(lua_State* L)
             float x = (float)luaL_checknumber(L, 2);
             float y = (float)luaL_checknumber(L, 3);
             float z = (float)luaL_checknumber(L, 4);
-            *out = Vectormath::Aos::Matrix4::scale(Vectormath::Aos::Vector3(x, y, z));
+            *out = dmVMath::Matrix4::scale(dmVMath::Vector3(x, y, z));
         }
     }
 
@@ -712,15 +712,15 @@ static int xMath_clamp(lua_State* L)
     {
         DM_LUA_STACK_CHECK(L, 0);
         // clamp(out, value, min, max) for vectors - modifies out in place
-        Vectormath::Aos::Vector3* out = dmScript::CheckVector3(L, 1);
-        Vectormath::Aos::Vector3* value = dmScript::CheckVector3(L, 2);
+        dmVMath::Vector3* out = dmScript::CheckVector3(L, 1);
+        dmVMath::Vector3* value = dmScript::CheckVector3(L, 2);
 
         float                     min_x, min_y, min_z;
         float                     max_x, max_y, max_z;
 
         if (dmScript::IsVector3(L, 3))
         {
-            Vectormath::Aos::Vector3* min_v = dmScript::CheckVector3(L, 3);
+            dmVMath::Vector3* min_v = dmScript::CheckVector3(L, 3);
             min_x = min_v->getX();
             min_y = min_v->getY();
             min_z = min_v->getZ();
@@ -733,7 +733,7 @@ static int xMath_clamp(lua_State* L)
 
         if (dmScript::IsVector3(L, 4))
         {
-            Vectormath::Aos::Vector3* max_v = dmScript::CheckVector3(L, 4);
+            dmVMath::Vector3* max_v = dmScript::CheckVector3(L, 4);
             max_x = max_v->getX();
             max_y = max_v->getY();
             max_z = max_v->getZ();
@@ -751,15 +751,15 @@ static int xMath_clamp(lua_State* L)
     else if (dmScript::IsVector4(L, 1))
     {
         DM_LUA_STACK_CHECK(L, 0);
-        Vectormath::Aos::Vector4* out = dmScript::CheckVector4(L, 1);
-        Vectormath::Aos::Vector4* value = dmScript::CheckVector4(L, 2);
+        dmVMath::Vector4* out = dmScript::CheckVector4(L, 1);
+        dmVMath::Vector4* value = dmScript::CheckVector4(L, 2);
 
         float                     min_x, min_y, min_z, min_w;
         float                     max_x, max_y, max_z, max_w;
 
         if (dmScript::IsVector4(L, 3))
         {
-            Vectormath::Aos::Vector4* min_v = dmScript::CheckVector4(L, 3);
+            dmVMath::Vector4* min_v = dmScript::CheckVector4(L, 3);
             min_x = min_v->getX();
             min_y = min_v->getY();
             min_z = min_v->getZ();
@@ -773,7 +773,7 @@ static int xMath_clamp(lua_State* L)
 
         if (dmScript::IsVector4(L, 4))
         {
-            Vectormath::Aos::Vector4* max_v = dmScript::CheckVector4(L, 4);
+            dmVMath::Vector4* max_v = dmScript::CheckVector4(L, 4);
             max_x = max_v->getX();
             max_y = max_v->getY();
             max_z = max_v->getZ();

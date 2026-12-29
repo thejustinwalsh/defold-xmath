@@ -1,6 +1,6 @@
 -- xmath test suite
 -- Verifies every xmath.* function against the equivalent vmath.* call (the oracle),
--- since both wrap the same underlying Vectormath::Aos library.
+-- since both wrap the same underlying dmVMath library.
 
 local EPSILON = 0.0001
 
